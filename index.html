@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peringatan Sistem Android</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: #181818;
+  border: 2px solid #ff2525;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 0 30px #ff000044;
+}
+
+.warning {
+  font-size: 75px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+h1 {
+  color: #ff3030;
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #ff7777;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.message {
+  background: #2b1111;
+  border: 1px solid #a52b2b;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.status {
+  color: #ff4545;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.timer {
+  font-size: 48px;
+  color: #ff3333;
+  font-weight: bold;
+  margin: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 9px;
+  background: #e60000;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #777;
+}
+
+#prank {
+  display: none;
+}
+
+#prank h1 {
+  color: #00ff88;
+  font-size: 32px;
+}
+
+#prank .emoji {
+  font-size: 85px;
+}
+
+#prank p {
+  line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="warning">
+
+  <div class="warning">⚠️</div>
+
+  <h1>PERINGATAN SISTEM!</h1>
+
+  <div class="subtitle">
+    DETEKSI ANCAMAN KEAMANAN
+  </div>
+
+  <div class="message">
+    <b>PERHATIAN!</b><br><br>
+    Aplikasi pada perangkat Anda terdeteksi
+    mengalami masalah keamanan.<br><br>
+
+    Sistem mempringatkan agar aplikasi terlarang segera
+    dihapus untuk menghindari risiko kerusakan perangkat
+    penghapusan file secara paksa, dan peretasan akun bank!! . 
+  </div>
+
+  <div class="status">
+    STATUS: TINDAKAN DIPERLUKAN!
+  </div>
+
+  <p>Waktu tersisa:</p>
+
+  <div class="timer" id="timer">10</div>
+
+  <button onclick="kenaPrank()">
+    HAPUS APLIKASI SEKARANG
+  </button>
+
+  <div class="footer">
+    SYSTEM SECURITY ANDROID • SIBER SECURITY INDONESIA. 
+       اطلب المغفرة وتب إلى الله.
+  </div>
+
+</div>
+
+<div class="container" id="prank">
+
+  <div class="emoji">⚠️</div>
+
+  <h1>HAPUS SECARA MANUAL!</h1>
+
+  <p>
+    BACA DENGAN SEKSAMA<br><br>
+    Keluar dari Chrome dan hapus semua aplikasi terindikasi berbahaya!.<br>
+    Aplikasi yang harus dihapus salah satunya VPN eksternal.<br><br>
+    ⚠️ jangan kunjungi situs terlarang dan berbahaya!
+     ANDA CUKUP MENGHAPUS DAN TIDAK MENGUNJUNGI SITUS BERBAHAYA MAKA MASALAH AKAN CLEAR. 
+Немедленно удали это; не заходи на опасные сайты — а тем более на противозаконные, — глупец. 
+  01001000 01100001 01100011 01101011 01100101 01110010
+
+</p>
+
+  <button onclick="location.reload()">
+   Проваливай, дурак.
+  </button>
+
+</div>
+
+<script>
+let waktu = 10;
+
+let countdown = setInterval(() => {
+  waktu--;
+
+  document.getElementById("timer").innerText = waktu;
+
+  if (waktu <= 0) {
+    clearInterval(countdown);
+    document.getElementById("timer").innerText = "0";
+  }
+
+}, 1000);
+
+function kenaPrank() {
+  clearInterval(countdown);
+
+  document.getElementById("warning").style.display = "none";
+  document.getElementById("prank").style.display = "block";
+}
+</script>
+
+</body>
+</html>
